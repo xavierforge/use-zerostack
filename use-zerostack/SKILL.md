@@ -102,12 +102,12 @@ running multiple tasks simultaneously.
 
 ### `/zs:orchestrate <complex task>`
 
-Run zerostack in **orchestrate** mode: load the `orchestrate` named prompt. This
+Run zerostack in **orchestrate** mode: load the `orchestrator` named prompt. This
 mode is designed for complex tasks where zerostack will spin up and coordinate
 multiple sub-agents internally.
 
 ```bash
-zerostack -p --load-prompt orchestrate "<complex task>"
+zerostack -p --load-prompt orchestrator "<complex task>"
 ```
 
 Use when the task is large, multi-faceted, or requires parallel sub-agent
@@ -137,7 +137,7 @@ curl -fsSL https://raw.githubusercontent.com/gi-dellav/zerostack/main/install.sh
 2. **Message construction**: take the user's text after the slash command as
    `<task>` / `<question>` / `<target>` verbatim. Do not paraphrase.
 3. **`--load-prompt` selects the mode**: `code`, `ask`, `plan`, `review`,
-   `orchestrate` are named prompts that configure zerostack's persona/toolset for
+   `orchestrator` are named prompts that configure zerostack's persona/toolset for
    that mode.
 4. **`--parallel` implies worktree isolation**: it creates a branch, runs the
    task, and auto-merges — no extra flags needed for that workflow.
@@ -149,7 +149,13 @@ curl -fsSL https://raw.githubusercontent.com/gi-dellav/zerostack/main/install.sh
    - `--yolo` — allow all operations except destructive bash
    - `--model <name>` — override the model
    - `--max-agent-turns <n>` — cap the number of agent turns
-   - `--no-context-files` — skip AGENTS.md / ARCHITECTURE.md loading
+   - `--no-context-files` — skip AGENTS.md / ARCHITECTURE.md loading. Also
+     suppresses the "No ARCHITECTURE.md found ... Create one? [y/N]" line that
+     otherwise prints into the `-p` output when none exists.
+7. **A provider must be configured**: these commands rely on zerostack's default
+   provider and its API key (config or env). If none is set up, the call fails
+   with a "No API key found" error. Add `--provider <name>` (and an env key like
+   `ANTHROPIC_API_KEY`, or `--api-key`) when the default is not what you want.
 
 ---
 
@@ -162,4 +168,4 @@ curl -fsSL https://raw.githubusercontent.com/gi-dellav/zerostack/main/install.sh
 | `/zs:plan`       | `plan`        | —             | Produce a plan before coding         |
 | `/zs:review`     | `review`      | —             | Review code / diff / PR              |
 | `/zs:parallel`   | `code`        | `--parallel`  | Isolated worktree coding task        |
-| `/zs:orchestrate`| `orchestrate` | —             | Multi-sub-agent complex task         |
+| `/zs:orchestrate`| `orchestrator` | —             | Multi-sub-agent complex task         |
