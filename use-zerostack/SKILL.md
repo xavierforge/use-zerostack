@@ -1,5 +1,5 @@
 ---
-name: zerostack
+name: use-zerostack
 description: >
   Delegate coding tasks to zerostack, a lightweight CLI coding agent. Use this skill
   whenever the user types any of these slash commands: /zs:code, /zs:ask, /zs:plan,
@@ -112,6 +112,22 @@ zerostack -p --load-prompt orchestrate "<complex task>"
 
 Use when the task is large, multi-faceted, or requires parallel sub-agent
 coordination (e.g. "refactor the entire auth module and update all tests and docs").
+
+---
+
+## Installation
+
+If `zerostack` isn't installed, you must first determine if Homebrew is installed.
+
+If Homebrew is installed, you can obtain zerostack by running: ```
+brew tap gi-dellav/tap
+brew trust gi-dellav/tap   # required for Homebrew 6.0.0+
+brew install zerostack
+```
+
+If Homebrew isn't installed, you can obtain zerostack by running: ```
+curl -fsSL https://raw.githubusercontent.com/gi-dellav/zerostack/main/install.sh | bash
+```
 
 ---
 
